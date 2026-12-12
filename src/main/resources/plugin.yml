@@ -1,0 +1,17 @@
+name: FarlandsTravel
+version: 3.1.0
+main: dev.farlandstravel.FarlandsTravel
+api-version: '26.1.2'
+description: Nether portal cap, hidden coordinates, creepy messages and books for the Farlands.
+commands:
+  farlandstravel:
+    description: FarlandsTravel admin commands
+    usage: /farlandstravel <reload | reset <player>>
+    aliases: [ft]
+permissions:
+  farlandstravel.bypass:
+    description: Not affected by the coordinate hiding, messages and books (for staff testing)
+    default: false
+  farlandstravel.admin:
+    description: Use /farlandstravel
+    default: op

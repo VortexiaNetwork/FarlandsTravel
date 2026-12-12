@@ -1,0 +1,224 @@
+# ---------------------------------------------------------------
+# FarlandsTravel 2.0
+# ---------------------------------------------------------------
+
+# Nether portal cap.
+# When a player comes out of a portal into the overworld, the exit X and Z are
+# clamped to +/- max-distance. However far out they build a portal in the nether,
+# they arrive at most at 20950 in the overworld.
+portal:
+  enabled: true
+  max-distance: 20950
+  worlds:
+    - world
+
+# The zone where the coordinates are hidden and the creepy messages start.
+# A player is "inside" once the larger of |X| and |Z| reaches scramble-from.
+coordinates:
+  enabled: true
+  scramble-from: 25500
+  update-ticks: 2
+  # Obfuscated text (the same as the &k formatting code): flickers and cannot be read.
+  # false = random fake numbers instead.
+  obfuscated: true
+  worlds:
+    - world
+
+# Extra protections while a player is inside the zone.
+protection:
+  # Tells the player's game to use "reduced debug info": F3 no longer shows XYZ,
+  # block, chunk or facing. Check the server console for a warning on first use.
+  hide-debug-info: true
+  # Sends the hidden code that tells Xaero's Minimap to switch itself off,
+  # and the reset code when the player leaves the zone. (Other minimap mods ignore this.)
+  disable-xaero-minimap: true
+  # Commands that give away a position. They are blocked inside the zone.
+  blocked-commands:
+    - coords
+    - coordinates
+    - pos
+    - getpos
+    - whereami
+    - gps
+    - loc
+    - location
+    - locate
+    - locatebiome
+  blocked-command-message: "Something stops you from asking that."
+  # A low cave sound plays with every message.
+  sound: true
+
+# The creepy messages. "at" = blocks past scramble-from where it appears.
+# Each one is shown once per visit: a big title, a small line under it, and the
+# full text in chat so players have time to read it. After the last one, nothing.
+# Edit the text freely.
+# messages-once: each message is shown once per player, ever (even if they walk back
+# and forth over the edge). Set to false to show them again on every visit.
+messages-once: true
+
+messages:
+  - at: 0
+    title: "Whatever you do..."
+    subtitle: "...do not walk any further."
+    chat: "Whatever you do, do not walk any further. Turn around now. This place was never meant to be seen by anyone."
+  - at: 200
+    title: "You kept walking."
+    subtitle: "Why didn't you listen?"
+    chat: "You kept walking. The numbers stopped making sense a while ago, didn't they? Nothing out here is where it should be."
+  - at: 500
+    title: "It knows you're here."
+    subtitle: "Every step leaves a mark."
+    chat: "It knows you're here now. Every step you take leaves a mark, and something is following them slowly, patiently."
+  - at: 900
+    title: "There is no way back."
+    subtitle: "The path forgot you."
+    chat: "Look behind you. The way you came is already gone. You may never find yourself again."
+  - at: 1400
+    title: "Don't stop moving."
+    subtitle: "Don't look at the dark."
+    chat: "Don't stop moving. Whatever lives out here has been waiting a very long time for someone to walk this far."
+  - at: 2000
+    title: "Nothing is left."
+    subtitle: "..."
+    chat: "There is nothing left to say. You are on your own now."
+
+# ---------------------------------------------------------------
+# Books
+# ---------------------------------------------------------------
+# Each book is given once per player (it is remembered even after restarts) when
+# their distance (the larger of |X| and |Z|) reaches "at". It goes into their
+# inventory. If the inventory is full, one stack of a "junk" item below is replaced
+# by the book. If there is no junk item either, the book drops at their feet.
+# There are 5 books. To use fewer, delete the entries you don't want.
+# Each entry in "pages" is one page. Keep a page under about 250 characters.
+# Staff can give a player the books again with: /farlandstravel reset <player>
+books-junk-items:
+  - DIRT
+  - COBBLESTONE
+  - COBBLED_DEEPSLATE
+  - NETHERRACK
+  - GRAVEL
+  - SAND
+  - ANDESITE
+  - DIORITE
+  - GRANITE
+  - TUFF
+  - ROTTEN_FLESH
+  - SPIDER_EYE
+  - WHEAT_SEEDS
+
+books:
+  - id: "book1"
+    at: 21500
+    title: "Please Close The Game"
+    author: "???"
+    pages:
+      - "I tried to disconnect the second I saw it standing in the dark, and my game just froze.\n\nPlease, I'm begging you, close the game right now."
+      - "Whatever you do, do not walk any further. Whatever you do, do not walk any further.\n\nOnce it loads into your chunk, it follows you out of the screen, and no matter where you go, you're going to feel it watching you."
+  - id: "book2"
+    at: 25000
+    title: "You Didn't Listen"
+    author: "???"
+    pages:
+      - "You didn't listen.\n\nLook at your coordinates. They don't even work anymore, and you still have miles of broken world stretching straight ahead of you."
+      - "I know you still want to keep walking forward to see what's out here. Don't. Whatever you do, stop moving.\n\nIt loaded into your chunk three steps ago, and it's waiting at the end of this path."
+  - id: "book3"
+    at: 28000
+    title: "It Followed Me"
+    author: "???"
+    pages:
+      - "You're still here.\n\nI stopped writing the last note in the middle of a sentence, because I heard something walking behind me."
+      - "When I turned around, my own footsteps were coming back toward me.\n\nIf you find a place with no sound at all, that is where I stopped. Don't go there. Don't look at it. Whatever you do, do not turn around."
+  - id: "book4"
+    at: 30500
+    title: "Do Not Follow The Light"
+    author: "???"
+    pages:
+      - "If you see a light far ahead of you, small and steady, like a window left on in an empty house, do not walk toward it.\n\nI did. It never got any closer."
+      - "It only gets bigger when you stop watching it.\n\nBy the time I noticed, the light was standing right behind me, and it had learned how to say my name."
+  - id: "book5"
+    at: 33000
+    title: "The Last Page"
+    author: "???"
+    pages:
+      - "If you are reading this, you are further than any of us ever got.\n\nThere is no edge out here. The world doesn't end. It just stops pretending."
+      - "Whatever you do, don't write your name in this book.\n\nIt already has it. It has had it since the first time you logged in."
+
+# ---------------------------------------------------------------
+# Travel lock
+# ---------------------------------------------------------------
+# Once a player's distance reaches "from", these commands are blocked, so nobody
+# can teleport out or send teleport requests: /tpa, /tpahere, /home, /spawn and so on.
+# /tpaccept is NOT blocked, so a friend can come to a player who is out there.
+# That friend then gets the same lock as soon as they arrive.
+# Anything not in the list still works. An entry can be more than one word,
+# like "team home". Plugin prefixes such as essentials:home are handled for you.
+#
+# block-teleport-out: even if someone gets a request accepted (for example a friend
+# sends /tpahere and the player accepts), a teleport that would take the player out
+# of the lock area is cancelled. Commands in allowed-commands (like /lobby) can still
+# teleport for 4 seconds. If /lobby is a plugin command on this server, keep it there.
+travel-lock:
+  enabled: true
+  block-teleport-out: true
+  allowed-commands:
+    - lobby
+    - hub
+    - server
+  from: 25000
+  message: "Something won't let you leave this place."
+  blocked-commands:
+    - home
+    - homes
+    - h
+    - spawn
+    - tpa
+    - tpahere
+    - tpaall
+    - tpall
+    - tphere
+    - tp
+    - tpo
+    - tppos
+    - teleport
+    - back
+    - return
+    - bed
+    - top
+    - jump
+    - warp
+    - warps
+    - w
+    - rtp
+    - wild
+    - tpr
+    - randomtp
+    - team home
+    - team tp
+    - team warp
+    - t home
+    - t tp
+    - clan home
+    - party home
+    - res tp
+    - res home
+
+# ---------------------------------------------------------------
+# Nether and end portals in the Farlands
+# ---------------------------------------------------------------
+# From "from" onwards (the Farlands start) portals do not work in either direction:
+# nobody can build or light one, nobody can enter one, and items and mobs cannot
+# use them. Coming out of the nether is already capped by portal.max-distance
+# (20950), which is below "from", so nobody can arrive in the Farlands by portal.
+# Keep portal.max-distance lower than "from".
+farlands-portals:
+  enabled: true
+  from: 21000
+  message: "Nothing answers from the other side."
+
+# Position restore. OFF by default because your own script already returns players.
+# Turn it on only if you want this plugin to do it instead. If a player leaves (including by /lobby) while inside the
+# travel lock distance, they come back at exactly the same spot, even if another
+# plugin would send them to spawn.
+restore-position:
+  enabled: false
